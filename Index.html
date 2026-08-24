@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hey, I'm Lan.</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      --bg: #06070b;
+      --card: #0d1017;
+      --text: #f5f7fb;
+      --muted: #8b92a3;
+      --cyan: #00eaff;
+      --purple: #9d6cff;
+      --pink: #ff54c8;
+      --border: rgba(255, 255, 255, .09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* LIGHT EFFECT — RINGAN */
+    body:before {
+      content: "";
+      position: fixed;
+      width: 350px;
+      height: 350px;
+      left: -180px;
+      top: -100px;
+      background: var(--purple);
+      opacity: .08;
+      filter: blur(100px);
+      pointer-events: none;
+    }
+
+    body:after {
+      content: "";
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      right: -150px;
+      bottom: 0;
+      background: var(--cyan);
+      opacity: .06;
+      filter: blur(100px);
+      pointer-events: none;
+    }
+
+    .container {
+      width: min(850px, 90%);
+      margin: auto;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      z-index: 100;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(700px, 90%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 17px;
+      background: rgba(6, 7, 11, .85);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      backdrop-filter: blur(6px);
+    }
+
+    .logo {
+      font-family: "Space Grotesk";
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4dff91;
+      box-shadow: 0 0 10px #4dff91;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      padding-top: 120px;
+    }
+
+    .intro {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--cyan);
+    }
+
+    .hero h1 {
+      margin-top: 20px;
+      font-family: "Space Grotesk";
+      font-size: clamp(65px, 15vw, 125px);
+      line-height: .85;
+      letter-spacing: -7px;
+    }
+
+    .gradient {
+      background: linear-gradient(100deg, var(--cyan), white, var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 30px auto 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .typing {
+      margin-top: 20px;
+      min-height: 22px;
+      color: var(--cyan);
+      font-family: "Space Grotesk";
+      font-size: 13px;
+    }
+
+    /* ===== AVATAR BULAT MODERN ===== */
+    .photo-box {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 40px auto 0;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a1f2b, #0d1017);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 68px;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 0 30px rgba(0, 234, 255, 0.2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      letter-spacing: 2px;
+      user-select: none;
+    }
+
+    .avatar:hover {
+      transform: scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(0, 234, 255, 0.15);
+    }
+
+    .photo-box::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      padding: 2px;
+      background: conic-gradient(from 0deg, transparent, var(--cyan), var(--purple), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.5;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+
+    .photo-box:hover::before {
+      opacity: 0.9;
+    }
+
+    /* HEADINGS */
+    .number {
+      color: var(--cyan);
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-family: "Space Grotesk";
+      font-size: clamp(34px, 8vw, 55px);
+      letter-spacing: -2px;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      margin-top: 10px;
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      margin-top: 30px;
+    }
+
+    .about p {
+      color: #a5abb9;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .about b {
+      color: white;
+    }
+
+    .about .cyan {
+      color: var(--cyan);
+    }
+
+    /* FACTS */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .fact {
+      padding: 21px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      transition: .25s;
+    }
+
+    .fact:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 234, 255, .25);
+    }
+
+    .icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .fact h3 {
+      font-size: 14px;
+    }
+
+    .fact p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 5px;
+    }
+
+    /* VIBE */
+    .vibes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 25px;
+    }
+
+    .vibe {
+      padding: 10px 14px;
+      background: #0d1017;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: #c8cbd5;
+      font-size: 11px;
+      transition: 0.2s;
+    }
+
+    .vibe:hover {
+      border-color: var(--cyan);
+      color: white;
+    }
+
+    /* JOKE */
+    .joke {
+      margin-top: 30px;
+      text-align: center;
+      padding: 35px 20px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, rgba(0, 234, 255, .05), rgba(255, 84, 200, .04));
+      border: 1px solid var(--border);
+    }
+
+    .joke-label {
+      color: var(--cyan);
+      font-size: 9px;
+      letter-spacing: 3px;
+    }
+
+    .joke-text {
+      font-family: "Space Grotesk";
+      font-size: 24px;
+      line-height: 1.4;
+      margin-top: 13px;
+      transition: opacity 0.2s;
+    }
+
+    .joke button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      border-radius: 100px;
+      background: transparent;
+      color: white;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 13px;
+    }
+
+    .joke button:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    /* SOCIAL */
+    .socials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .social {
+      text-decoration: none;
+      color: white;
+      padding: 23px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      transition: .25s;
+      display: block;
+    }
+
+    .social:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 234, 255, .3);
+    }
+
+    .social-icon {
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+
+    .social h3 {
+      font-family: "Space Grotesk";
+      font-size: 17px;
+    }
+
+    .social p {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    .arrow {
+      margin-top: 18px;
+      color: var(--cyan);
+    }
+
+    /* FINAL */
+    .final {
+      text-align: center;
+    }
+
+    .final h2 {
+      font-family: "Space Grotesk";
+      font-size: clamp(40px, 9vw, 70px);
+      letter-spacing: -3px;
+    }
+
+    .final p {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid var(--border);
+      color: #555b6a;
+      font-size: 10px;
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: .7s;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* MOBILE */
+    @media(max-width:600px) {
+      section {
+        padding: 75px 0;
+      }
+      .facts {
+        grid-template-columns: 1fr;
+      }
+      .socials {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        letter-spacing: -5px;
+      }
+      .photo-box {
+        width: 120px;
+        height: 120px;
+      }
+      .avatar {
+        font-size: 54px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">LANN<span>.</span></div>
+    <div class="status"><i></i> somewhere online</div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container">
+      <div class="intro">NICE TO MEET YOU 👋</div>
+      <h1>
+        I'm
+        <span class="gradient">HERLAN.</span>
+      </h1>
+      <p>
+        Just a regular human being with an
+        irregular amount of random thoughts. <br>
+        I like music, drawing, movies, discovering
+        random things, and enjoying the little moments.
+      </p>
+      <div class="typing" id="typing"></div>
+
+      <!-- AVATAR BULAT INISIAL "H" -->
+      <div class="photo-box">
+        <div class="avatar">H</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="reveal">
+    <div class="container">
+      <div class="number">01 — A LITTLE ABOUT ME</div>
+      <h2 class="title">Who is Lann?</h2>
+      <div class="about">
+        <p>
+          Hey, I'm <b>Herlan</b>,
+          but you can just call me <b>Lann</b>. <br><br>
+          I'm someone who enjoys trying new things,
+          listening to music, drawing,
+          watching movies, and randomly becoming
+          interested in something I've never cared
+          about before.
+          <br><br>
+          I don't really have everything figured out.
+          I'm just trying to become a better version
+          of myself while enjoying the journey.
+          <br><br>
+          <span class="cyan">
+            Still learning. Still growing.
+            Still figuring things out.
+          </span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RANDOM FACTS ================= -->
+  <section class="reveal">
+    <div class="container">
+      <div class="number">02 — RANDOM FACTS</div>
+      <h2 class="title">A few things about me.</h2>
+      <div class="facts">
+        <div class="fact">
+          <div class="icon">🎧</div>
+          <h3>Music addict</h3>
+          <p>Some days I don't need advice. I just need headphones.</p>
+        </div>
+        <div class="fact">
+          <div class="icon">🎨</div>
+          <h3>I draw sometimes</h3>
+          <p>Sometimes it's actually good. Sometimes we pretend it never happened.</p>
+        </div>
+        <div class="fact">
+          <div class="icon">🎬</div>
+          <h3>Movie enjoyer</h3>
+          <p>Give me a good movie and I'm probably staying up.</p>
+        </div>
+        <div class="fact">
+          <div class="icon">🌙</div>
+          <h3>Night person</h3>
+          <p>Somehow my brain becomes 300% more active at midnight.</p>
+        </div>
+        <div class="fact">
+          <div class="icon">🧠</div>
+          <h3>Curious human</h3>
+          <p>If something makes me curious, I'll probably look it up.</p>
+        </div>
+        <div class="fact">
+          <div class="icon">🗿</div>
+          <h3>Professional overthinker</h3>
+          <p>“Why did I say that?” — me, 5 hours later.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIBE ================= -->
+  <section class="reveal">
+    <div class="container">
+      <div class="number">03 — MY VIBE</div>
+      <h2 class="title">Things I like.</h2>
+      <p class="desc">No complicated explanation. Just vibes.</p>
+      <div class="vibes">
+        <span class="vibe">🎧 Music</span>
+        <span class="vibe">🎨 Drawing</span>
+        <span class="vibe">🎬 Movies</span>
+        <span class="vibe">🌙 Late nights</span>
+        <span class="vibe">🌧️ Rain</span>
+        <span class="vibe">🌃 City lights</span>
+        <span class="vibe">🧠 Random facts</span>
+        <span class="vibe">☕ Chill conversations</span>
+        <span class="vibe">✨ Trying new things</span>
+        <span class="vibe">🎸 Rex Orange County</span>
+        <span class="vibe">🤖 Teknologi</span>
+        <span class="vibe">🔥 Action</span>
+        <span class="vibe">🧠 Sci-Fi</span>
+        <span class="vibe">🔫 Thriller</span>
+        <span class="vibe">🚀 Motivasi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOKE ================= -->
+  <section class="reveal">
+    <div class="container">
+      <div class="joke">
+        <div class="joke-label">VERY IMPORTANT INFORMATION</div>
+        <div class="joke-text" id="jokeText">
+          I have my life together.<br>Trust me bro.
+        </div>
+        <button onclick="changeJoke()">another one 😂</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOCIAL ================= -->
+  <section class="reveal">
+    <div class="container">
+      <div class="number">04 — FIND ME</div>
+      <h2 class="title">Let's connect.</h2>
+      <p class="desc">If you somehow made it this far, you might as well say hi.</p>
+      <div class="socials">
+        <a class="social" href="https://instagram.com/theycallmelanz_" target="_blank">
+          <div class="social-icon">◎</div>
+          <h3>Instagram</h3>
+          <p>@theycallmelanz_</p>
+          <div class="arrow">Open profile ↗</div>
+        </a>
+        <a class="social" href="https://www.tiktok.com/@lanz_00111" target="_blank">
+          <div class="social-icon">♪</div>
+          <h3>TikTok</h3>
+          <p>@lanz_00111</p>
+          <div class="arrow">Open profile ↗</div>
+        </a>
+        <a class="social" href="https://wa.me/6282286199467" target="_blank">
+          <div class="social-icon">◉</div>
+          <h3>WhatsApp</h3>
+          <p>Say hello :)</p>
+          <div class="arrow">Send message ↗</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL ================= -->
+  <section class="final reveal">
+    <div class="container">
+      <h2>That's me.</h2>
+      <p>Thanks for stopping by. 🖤</p>
+    </div>
+  </section>
+
+  <footer>made with curiosity & a little chaos ✦</footer>
+
+  <script>
+    /* ================= TYPING ================= */
+    const words = [
+      "probably listening to music right now.",
+      "just figuring things out.",
+      "trying something new.",
+      "currently existing on the internet."
+    ];
+
+    let word = 0;
+    let letter = 0;
+    let deleting = false;
+    const typing = document.getElementById("typing");
+
+    function type() {
+      let current = words[word];
+      if (!deleting) {
+        typing.textContent = current.substring(0, letter + 1);
+        letter++;
+        if (letter === current.length) {
+          deleting = true;
+          setTimeout(type, 1200);
+          return;
+        }
+      } else {
+        typing.textContent = current.substring(0, letter - 1);
+        letter--;
+        if (letter === 0) {
+          deleting = false;
+          word = (word + 1) % words.length;
+        }
+      }
+      setTimeout(type, deleting ? 35 : 65);
+    }
+    type();
+
+    /* ================= JOKES ================= */
+    const jokes = [
+      `I have my life together.<br>Trust me bro.`,
+      `My sleep schedule isn't broken.<br>It's just experimental.`,
+      `I'll sleep early tonight.<br>Famous last words.`,
+      `Me: "I'll check my phone for 5 minutes."<br>Me 2 hours later: 🗿`,
+      `I don't overthink.<br>I simply think professionally.`,
+      `My brain at 2 AM:<br>"You know what we should think about?"`,
+      `I came here to have a good time.<br>And honestly, I'm slightly confused.`
+    ];
+
+    function changeJoke() {
+      const box = document.getElementById("jokeText");
+      const random = jokes[Math.floor(Math.random() * jokes.length)];
+      box.style.opacity = "0";
+      setTimeout(() => {
+        box.innerHTML = random;
+        box.style.opacity = "1";
+      }, 180);
+    }
+
+    /* ================= SCROLL ================= */
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      }, {
+        threshold: .12
+      }
+    );
+    reveals.forEach(item => observer.observe(item));
+  </script>
+
+</body>
+</html>
